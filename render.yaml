@@ -14,14 +14,16 @@ services:
         value: production
       - key: ALLOWED_ORIGINS
         value: "*"
-  - type: static
+  - type: web
     name: animate-web
-    runtime: static
+    runtime: node
     plan: free
     rootDir: frontend
     buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    startCommand: npm run preview -- --host 0.0.0.0 --port $PORT
     envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
       - key: VITE_API_HOST
         fromService:
           type: web
